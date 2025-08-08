@@ -25,7 +25,7 @@ export const SearchInterface: React.FC = () => {
     if (!searchState.query.trim()) {
       setSearchState(prev => ({
         ...prev,
-        error: 'Please enter a search query'
+        error: 'Please enter something to search.'
       }))
       return
     }
@@ -86,7 +86,7 @@ export const SearchInterface: React.FC = () => {
       setSearchState(prev => ({
         ...prev,
         isLoading: false,
-        error: 'An error occurred while searching. Please try again.'
+        error: 'Something went wrong. Please try again.'
       }))
     }
   }
@@ -105,7 +105,8 @@ export const SearchInterface: React.FC = () => {
             type="text"
             value={searchState.query}
             onChange={handleInputChange}
-            placeholder="Search for songs, artists, or albums..."
+            placeholder="Search songs by lyric, mood, or artist"
+            aria-label="Search songs by lyric, mood, or artist"
             className={styles.searchInput}
             disabled={searchState.isLoading}
           />
@@ -117,6 +118,7 @@ export const SearchInterface: React.FC = () => {
             {searchState.isLoading ? 'Searching...' : 'Search'}
           </button>
         </div>
+        <p className={styles.helperText}>Try “lofi beats”, “Adele”, or “guitar instrumental”.</p>
       </form>
 
       {searchState.error && (
@@ -126,17 +128,19 @@ export const SearchInterface: React.FC = () => {
       )}
 
       {searchState.hasSearched && (
-        <div className={styles.resultsContainer}>
+        <div className={styles.resultsContainer} aria-live="polite" aria-atomic>
           <h2 className={styles.resultsTitle}>
             {searchState.isLoading 
-              ? 'Searching...' 
-              : `Found ${searchState.results.length} results for "${searchState.query}"`
+              ? 'Searching…' 
+              : `${searchState.results.length} matches for “${searchState.query}”`
             }
           </h2>
 
           {searchState.isLoading && (
-            <div className={styles.loadingSpinner}>
-              <div className={styles.spinner}></div>
+            <div className={styles.loadingDots}>
+              <span></span>
+              <span></span>
+              <span></span>
             </div>
           )}
 
@@ -176,7 +180,7 @@ export const SearchInterface: React.FC = () => {
                   {result.popularity && (
                     <div className={styles.resultPopularity}>
                       <span className={styles.popularityScore}>{result.popularity}%</span>
-                      <span className={styles.popularityLabel}>Popular</span>
+                      <span className={styles.popularityLabel}>popularity</span>
                     </div>
                   )}
                 </div>

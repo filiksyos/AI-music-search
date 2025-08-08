@@ -7,7 +7,7 @@ function App() {
     <div className={styles.app}>
       <header className={styles.header}>
         <h1 className={styles.title}>AI Music Search</h1>
-        <p className={styles.subtitle}>Discover music with the power of AI</p>
+        <p className={styles.subtitle}>Find the right track by mood, lyric, or artist.</p>
       </header>
       
       <main className={styles.main}>

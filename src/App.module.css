@@ -3,32 +3,30 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: #333;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f7f8fb;
+  color: #111827;
 }
 
 .header {
   text-align: center;
-  padding: 2rem 1rem;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 2.25rem 1rem 1.25rem;
+  background: transparent;
 }
 
 .title {
-  font-size: 3rem;
-  font-weight: 700;
-  margin: 0 0 0.5rem 0;
-  color: white;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.25rem 0;
+  color: #111827;
 }
 
 .subtitle {
-  font-size: 1.2rem;
+  font-size: 1rem;
   margin: 0;
-  color: rgba(255, 255, 255, 0.9);
-  font-weight: 300;
+  color: #6b7280;
+  font-weight: 500;
 }
 
 .main {
@@ -36,7 +34,7 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 3rem 1rem;
+  padding: 2rem 1rem 3rem;
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
@@ -45,19 +43,19 @@
 .footer {
   text-align: center;
   padding: 1rem;
-  background: rgba(0, 0, 0, 0.1);
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 0.9rem;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 0.85rem;
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
   .title {
-    font-size: 2rem;
+    font-size: 1.5rem;
   }
   
   .subtitle {
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
   
   .main {
@@ -67,7 +65,7 @@
 
 @media (max-width: 480px) {
   .title {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
   }
   
   .header {
